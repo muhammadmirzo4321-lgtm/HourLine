@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammadmirzo | Robotics & AI Visionary</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #22d3ee;
+            --bg: #030303;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--text-main); overflow-x: hidden; }
+
+        /* --- Custom Star Background --- */
+        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.5; pointer-events: none; }
+
+        /* --- Header & Nav --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 1.2rem 0; background: rgba(3, 3, 3, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -1.5px; }
+        
+        .lang-switcher { display: flex; gap: 5px; background: #111; padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+        .lang-btn { background: none; border: none; color: var(--text-dim); padding: 6px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .lang-btn.active { background: var(--primary); color: white; }
+
+        /* --- Hero Section --- */
+        section { padding: 8rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .hero { height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-size: clamp(3rem, 10vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -3px; }
+        .gradient-text { background: linear-gradient(90deg, #fff, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* --- Story Section --- */
+        .story-card {
+            background: linear-gradient(145deg, rgba(99, 102, 241, 0.1), rgba(0,0,0,0));
+            border: 1px solid var(--border); border-radius: 32px; padding: 3rem; margin-bottom: 4rem;
+        }
+        .story-card h2 { font-size: 2.5rem; margin-bottom: 1.5rem; letter-spacing: -1px; }
+        .story-card p { font-size: 1.15rem; line-height: 1.8; color: var(--text-dim); margin-bottom: 1.5rem; }
+        
+        .silver-badge {
+            display: inline-flex; align-items: center; gap: 12px;
+            background: rgba(255,255,255,0.05); padding: 12px 24px;
+            border-radius: 50px; border: 1px solid #94a3b8; font-weight: 800;
+        }
+
+        /* --- Terminal --- */
+        .terminal {
+            background: #000; border: 1px solid #222; border-radius: 16px;
+            padding: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: #27c93f;
+            margin-bottom: 4rem; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* --- Projects Grid --- */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 28px;
+            overflow: hidden; transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            height: 480px; display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-15px); border-color: var(--primary); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .card-img { height: 220px; background-size: cover; background-position: center; border-bottom: 1px solid var(--border); filter: grayscale(50%); transition: 0.5s; }
+        .card:hover .card-img { filter: grayscale(0%); }
+        .card-body { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .btn-live {
+            background: white; color: black; padding: 14px; border-radius: 14px;
+            text-decoration: none; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .btn-live:hover { background: var(--primary); color: white; transform: scale(1.02); }
+
+        /* --- Skills --- */
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
+        .skill-item { background: #111; border: 1px solid var(--border); padding: 10px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; }
+
+        /* --- Reveal Animation --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { text-align: center; padding: 4rem 2rem; border-top: 1px solid var(--border); color: var(--text-dim); }
+
+        @media (max-width: 768px) {
+            .nav-container { padding: 0 1rem; }
+            .hero h1 { font-size: 3.5rem; }
+            .story-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header id="header">
+        <div class="nav-container">
+            <div class="logo">M.MIRZO<span style="color:var(--primary)">.</span></div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" id="btn-uz" onclick="changeLang('uz')">UZ</button>
+                <button class="lang-btn" id="btn-ru" onclick="changeLang('ru')">RU</button>
+                <button class="lang-btn" id="btn-en" onclick="changeLang('en')">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="reveal active" style="color: var(--primary); font-weight: 800; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 20px;" data-key="role">ROBOTICS & AI ENGINEER</div>
+            <h1 class="reveal active"><span data-key="hero_1">Kelajak</span> <br><span class="gradient-text" data-key="hero_2">Muhandisligi</span></h1>
+            <p class="reveal active" style="color: var(--text-dim); margin-top: 2rem; max-width: 600px; font-size: 1.2rem;" data-key="hero_sub">Innovatsiya orqali muammolarga yechim topish.</p>
+        </section>
+
+        <!-- Story Section -->
+        <section id="about">
+            <div class="story-card reveal">
+                <h2 data-key="story_title">Mening Hikoyam</h2>
+                <p data-key="bio_1">Bolaligimdan muhandislik, kompyuterlar va texnologiyalarni yaxshi ko'rardim. 11 yoshimda onam mening bu ishtiyoqimni payqadilar va hayotimdagi eng to'g'ri qarorni qabul qildilar.</p>
+                <p data-key="bio_2">Farg'onada Robbit Academy ochilganda meni u yerga o'qishga berdilar. Bu ikki yil hayotimni butunlay o'zgartirdi: robototexnika, dasturlash va AI olamiga kirdim.</p>
+                <div class="silver-badge">
+                    <i data-lucide="award"></i>
+                    <span id="silver-text">Silver Rewards: 500+</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terminal Info -->
+        <section>
+            <div class="terminal reveal">
+                <div>mirzo@robotics:~$ <span id="term-text"></span><span style="border-right: 2px solid #27c93f; animation: blink 0.7s infinite;">_</span></div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section id="projects">
+            <h2 class="reveal" style="font-size: 3rem; margin-bottom: 3rem; letter-spacing: -2px;" data-key="proj_title">Loyihalarim</h2>
+            <div class="project-grid">
+                
+                <!-- 1. RestarauntLandings -->
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800');"></div>
+                    <div class="card-body">
+                        <h3>RestarauntLandings</h3>
+                        <p data-key="desc_rl">Restoranlar uchun interaktiv landing page tizimi.</p>
+                        <a href="https://ai.studio/apps/8de77b80-6fff-4718-b202-70315d6aee57" target="_blank" class="btn-live">
+                            <i data-lucide="external-link"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. TechlabAcademy -->
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800');"></div>
+                    <div class="card-body">
+                        <h3>TechlabAcademy</h3>
+                        <p data-key="desc_ta">O'quv laboratoriyasi va akademiya uchun platforma.</p>
+                        <a href="https://ai.studio/apps/1a892de8-5baa-48d1-98a1-1a56838fbe34" target="_blank" class="btn-live">
+                            <i data-lucide="external-link"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. CodeVerseAcademy -->
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800');"></div>
+                    <div class="card-body">
+                        <h3>CodeVerseAcademy</h3>
+                        <p data-key="desc_cv">Dasturlashni o'rganish uchun interaktiv muhit.</p>
+                        <a href="https://ai.studio/apps/5974c5d5-2ebb-4e58-b400-e74365ee0db5" target="_blank" class="btn-live">
+                            <i data-lucide="external-link"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. AcuaKids -->
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800');"></div>
+                    <div class="card-body">
+                        <h3>AcuaKids</h3>
+                        <p data-key="desc_ak">Bolalar uchun suzish va salomatlik ilovasi.</p>
+                        <a href="https://ai.studio/apps/b625f756-7cf4-4cf2-9b26-a166c9154dca" target="_blank" class="btn-live">
+                            <i data-lucide="external-link"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. CanvaProjects -->
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800');"></div>
+                    <div class="card-body">
+                        <h3>CanvaProjects</h3>
+                        <p data-key="desc_cp">Grafik dizayn va prezentatsiyalar to'plami.</p>
+                        <a href="https://www.canva.com/projects/your-projects" target="_blank" class="btn-live">
+                            <i data-lucide="palette"></i> Canva Portfolio
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. FigmaProjects -->
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800');"></div>
+                    <div class="card-body">
+                        <h3>FigmaProjects</h3>
+                        <p data-key="desc_fp">UI/UX dizayn loyihalari va prototiplar.</p>
+                        <a href="https://www.figma.com/files/team/1560958462110888896/drafts?fuid=1560958460096292580" target="_blank" class="btn-live">
+                            <i data-lucide="layout"></i> Figma Workspace
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. GitHubMiro -->
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=800');"></div>
+                    <div class="card-body">
+                        <h3>GitHub Miro</h3>
+                        <p data-key="desc_gh">Dasturiy kodlar va ochiq manbali loyihalar.</p>
+                        <a href="https://github.com/muhammadmirzo4321-lgtm" target="_blank" class="btn-live">
+                            <i data-lucide="github"></i> GitHub Profile
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2 class="reveal" data-key="skills_title">Bilimlarim</h2>
+            <div class="skill-list" id="skill-container">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MUHAMMADMIRZO. <span data-key="rights">Barcha huquqlar himoyalangan.</span></p>
+    </footer>
+
+    <script>
+        const i18n = {
+            uz: {
+                role: "ROBOTOTEXNIKA VA AI MUHANDISI",
+                hero_1: "Kelajak", hero_2: "Muhandisligi",
+                hero_sub: "Innovatsiya orqali muammolarga yechim topish.",
+                story_title: "Mening Hikoyam",
+                bio_1: "Bolaligimdan muhandislik, kompyuterlar va texnologiyalarni yaxshi ko'rardim. 11 yoshimda onam mening bu ishtiyoqimni payqadilar va hayotimdagi eng to'g'ri qarorni qabul qildilar.",
+                bio_2: "Farg'onada Robbit Academy ochilganda meni u yerga o'qishga berdilar. Bu ikki yil hayotimni butunlay o'zgartirdi: robototexnika, dasturlash va AI olamiga kirdim.",
+                proj_title: "Loyihalarim",
+                desc_rl: "Restoranlar uchun interaktiv landing page tizimi.",
+                desc_ta: "O'quv laboratoriyasi va akademiya uchun platforma.",
+                desc_cv: "Dasturlashni o'rganish uchun interaktiv muhit.",
+                desc_ak: "Bolalar uchun suzish va salomatlik ilovasi.",
+                desc_cp: "Grafik dizayn va prezentatsiyalar to'plami.",
+                desc_fp: "UI/UX dizayn loyihalari va prototiplar.",
+                desc_gh: "Dasturiy kodlar va ochiq manbali loyihalar.",
+                skills_title: "Bilimlarim",
+                rights: "Barcha huquqlar himoyalangan."
+            },
+            ru: {
+                role: "ИНЖЕНЕР ПО РОБОТОТЕХНИКЕ И ИИ",
+                hero_1: "Инженерия", hero_2: "Будущего",
+                hero_sub: "Решение проблем через инновации.",
+                story_title: "Моя История",
+                bio_1: "С детства я любил технику и компьютеры. В 11 лет мама заметила мою страсть и приняла лучшее решение в моей жизни.",
+                bio_2: "Меня записали в Robbit Academy в Фергане. Эти два года полностью изменили мою жизнь: я вошел в мир робототехники, кодинга и ИИ.",
+                proj_title: "Мои Проекты",
+                desc_rl: "Интерактивная система лендингов для ресторанов.",
+                desc_ta: "Платформа для учебной лаборатории и академии.",
+                desc_cv: "Интерактивная среда для обучения программированию.",
+                desc_ak: "Приложение для плавания и здоровья для детей.",
+                desc_cp: "Коллекция графического дизайна и презентаций.",
+                desc_fp: "Проекты UI/UX дизайна и прототипы.",
+                desc_gh: "Программные коды и открытые проекты.",
+                skills_title: "Мои Навыки",
+                rights: "Все права защищены."
+            },
+            en: {
+                role: "ROBOTICS & AI ENGINEER",
+                hero_1: "Engineering", hero_2: "The Future",
+                hero_sub: "Solving problems through innovation.",
+                story_title: "My Story",
+                bio_1: "Since childhood, I've loved engineering and computers. At 11, my mother noticed my passion and made the best decision of my life.",
+                bio_2: "I was enrolled in Robbit Academy in Fergana. These two years completely changed my life: I entered the world of robotics, coding, and AI.",
+                proj_title: "My Projects",
+                desc_rl: "Interactive landing page system for restaurants.",
+                desc_ta: "Platform for a technology lab and academy.",
+                desc_cv: "Interactive environment for learning programming.",
+                desc_ak: "Swimming and health application for children.",
+                desc_cp: "Collection of graphic designs and presentations.",
+                desc_fp: "UI/UX design projects and prototypes.",
+                desc_gh: "Source codes and open-source projects.",
+                skills_title: "My Skills",
+                rights: "All rights reserved."
+            }
+        };
+
+        function changeLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+            const data = i18n[lang];
+            document.querySelectorAll('[data-key]').forEach(el => {
+                el.innerText = data[el.getAttribute('data-key')];
+            });
+        }
+
+        const terminalLines = ["accessing robotics_server...", "fetching projects...", "7 projects found.", "System status: Ready."];
+        let lineIdx = 0, charIdx = 0;
+        function type() {
+            const el = document.getElementById('term-text');
+            if (charIdx < terminalLines[lineIdx].length) {
+                el.innerHTML += terminalLines[lineIdx].charAt(charIdx);
+                charIdx++;
+                setTimeout(type, 50);
+            } else {
+                setTimeout(() => {
+                    el.innerHTML = ""; charIdx = 0;
+                    lineIdx = (lineIdx + 1) % terminalLines.length;
+                    type();
+                }, 2000);
+            }
+        }
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let stars = Array.from({length: 120}, () => ({
+            x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+            s: Math.random() * 1.5, v: Math.random() * 0.2
+        }));
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = "white";
+            stars.forEach(s => {
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, Math.PI*2); ctx.fill();
+                s.y += s.v; if(s.y > canvas.height) s.y = 0;
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = () => {
+            lucide.createIcons();
+            type();
+            animate();
+            changeLang('uz');
+            const skills = ["Arduino", "ESP32", "Python", "C++", "JavaScript", "HTML/CSS", "AI Prompting", "Figma", "Canva", "Robotics"];
+            const sc = document.getElementById('skill-container');
+            skills.forEach(s => {
+                const div = document.createElement('div');
+                div.className = "skill-item reveal";
+                div.innerText = s;
+                sc.appendChild(div);
+            });
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+            }, {threshold: 0.1});
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        };
+    </script>
+</body>
+</html>
